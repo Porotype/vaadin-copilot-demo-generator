@@ -142,6 +142,9 @@ async function enableExperimental(page: import('playwright').Page, copilot: Copi
   await page.waitForFunction(() => (window as any).Vaadin.copilot._uiState.userInfo?.copilotExperimentalFeatureFlag === true, null, { timeout: 10_000 })
     .catch(() => page.waitForTimeout(2000));
   await page.locator('vaadin-dialog[data-panel-tag="copilot-features-panel"] [aria-label="Close"]').first().click({ force: true });
+  // Copilot wrote the flag to vaadin-featureflags.properties, which the app reads only when it starts. Restart it
+  // now, off camera: otherwise the take's first compile (a view Copilot writes) restarts it mid-take.
+  await app.apply();
   await page.reload();
   await copilot.ready();
   await page.waitForTimeout(1500);

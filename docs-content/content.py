@@ -550,10 +550,56 @@ PAGES = [
             },
         ],
     },
+    {
+        "id": "all-components",
+        "nav": "All Components",
+        "title": "See all your components",
+        "lead": "All Components, an experimental feature, generates a gallery of every component your application "
+                "can use.",
+        "walkthroughs": [
+            {
+                "scene": "116-docs-all-components",
+                "docs": "all-components",  # vaadin/docs: articles/tools/copilot/features/_walkthrough-all-components.adoc (asciidoc.py)
+                "title": "Create the gallery and fill it",
+                "steps": {
+                    "create": "Open the **⋮** menu and click **Create Component Gallery**. Copilot writes the "
+                              "gallery view into your project. Without hotswap, the item then reads "
+                              "[[Restart to Open Component Gallery]]: restart your application first.",
+                    "gallery": "Click **Open Component Gallery**. The new view lists the [[groups]] of "
+                               "components it found: your project's own, Vaadin's, and HTML elements.",
+                    "generate": "Click **Generate selected components**. Copilot writes an example of each "
+                                "component into the view, with tabs per group and a list to jump to one.",
+                },
+            },
+        ],
+    },
+    {
+        "id": "optimistic",
+        "nav": "Optimistic Editing",
+        "title": "Edit now, save after",
+        "lead": "Optimistic Editing, an experimental feature, shows your changes at once and saves them to your code "
+                "together, after a few seconds.",
+        "walkthroughs": [
+            {
+                "scene": "117-docs-optimistic",
+                "docs": "optimistic-editing",  # vaadin/docs: articles/tools/copilot/features/_walkthrough-optimistic-editing.adoc (asciidoc.py)
+                "title": "Change two properties, saved together",
+                "steps": {
+                    "edit": "Change a component in **Edit** mode, here the helper text and the placeholder of "
+                            "the Phone field in **Properties**. The [[field]] shows both at once, before "
+                            "Copilot writes any code.",
+                    "pending": "Close the panel. Above the toolbar, the [[status]] counts the pending changes "
+                               "and the seconds until Copilot saves them.",
+                    "saved": "When the countdown runs out, Copilot writes all the changes to your code, and a "
+                             "[[notification]] lists them.",
+                },
+            },
+        ],
+    },
 ]
 
 # Basic to advanced, as in the docs' Features menu.
-_ORDER = ["toolbar", "menu", "select", "go-to-source", "inspect", "edit-text", "properties", "layout", "ui-library",
-          "drag-drop", "copy-paste", "wrap", "ai", "listeners", "routes", "impersonate", "component", "documentation",
-          "theme", "a11y", "testing", "annotations"]
+_ORDER = ["toolbar", "menu", "select", "go-to-source", "inspect", "edit-text", "properties", "optimistic", "layout",
+          "ui-library", "all-components", "drag-drop", "copy-paste", "wrap", "ai", "listeners", "routes", "impersonate",
+          "component", "documentation", "theme", "a11y", "testing", "annotations"]
 PAGES.sort(key=lambda p: _ORDER.index(p["id"]))

@@ -90,6 +90,26 @@ have. So the panel has no walkthrough; the docs page is text only.
 "Test has been created successfully" closes after 5 s, which a take's slower frames make a moment of video.
 Hovering pauses it: `114-docs-test-recorder` moves the real mouse onto it at once.
 
+### All Components can't open its gallery under the Dev Loop's hot swap (observed; demo setup)
+
+The Dev Loop compiles a new class and reports it to Flow, but Copilot learns about new routes from
+`copilot-java-after-update` events for classes it sees as new, which the Dev Loop doesn't send. Copilot also
+doesn't see the Dev Loop as hotswap, so Create Component Gallery turns into "Restart to Open Component Gallery".
+`116-docs-all-components` shows that restart flow, with the restart off camera.
+
+### All Components warns "Restart the server" after the gallery has already reloaded (observed; Copilot)
+
+25.4.0-rc2. Generate selected components rewrites the gallery view, which hot-swaps and reloads, and then
+Copilot warns "All Components view was created. Restart the server before opening it." with the gallery already
+open. The take hides Copilot's notifications in that step.
+
+### Optimistic Editing writes code without indentation (observed; Copilot)
+
+25.4.0-rc2. Saving a helper text and a placeholder added `phone.setHelperText(…)` and `phone.setPlaceholder(…)`
+at column 0, plus two blank lines elsewhere in the method (`out/117-docs-optimistic/source.diff`). Copilot
+leaves formatting to the project's formatter (docs: Code Formatting); the listener of `107-docs-listener` is
+indented oddly too.
+
 ### A "Welcome to Vaadin <version>" card in the ⋮ menu (observed; workaround)
 
 On a new version the menu starts with its release notes. The setup sets `mostRecentReleaseNoteDismissed` in

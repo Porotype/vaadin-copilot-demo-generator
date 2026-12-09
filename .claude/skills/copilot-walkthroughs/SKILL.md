@@ -95,8 +95,10 @@ a view and the guard removes it.
 | Inspect Mode | 105-docs-inspect | inspect | mode, select, properties |
 | Edit Text | 91-docs-edit-text | edit-text | edit-mode, context, double-click |
 | Properties | 97-docs-properties | properties | open, edit |
+| Edit Now, Save After (experimental) | 117-docs-optimistic | optimistic-editing | edit, pending, saved |
 | Spacing & Alignment | 98-docs-layout | spacing-and-alignment | select, padding, align |
 | UI Library | 95-docs-ui-library | ui-library | open, search, drag |
+| See All Your Components (experimental) | 116-docs-all-components | all-components | create, gallery, generate |
 | Drag & Drop | 92-docs-drag-drop | drag-and-drop | select, drag, outline-open, outline-drag |
 | Copy & Paste | 99-docs-copy-paste | copy-and-paste | duplicate, delete, copy, paste |
 | Wrap with Layout | 100-docs-wrap | wrap-with-layout | select, wrap |
@@ -119,7 +121,8 @@ Since 25.4: several components are selected with `Shift`-click (it was `Ctrl`/`�
 `user-select: none` style during the click so no page text gets selected), and the ⋮ menu item is *Feature Flags*.
 Experimental features: `docsScene({ experimental: ['annotations'] })` turns on the `copilotExperimentalFeatures` flag
 off camera (Feature Flags › Copilot, then a reload) and the listed features in Copilot's machine config; all others
-are pinned off, whatever the machine has. The flag file is removed after the take. Test Recorder takes need Copilot
+are pinned off, whatever the machine has. The flag file is removed after the take. Turning the flag on restarts the app off camera (`vaadin-dev apply`):
+the flag is read only at startup, and otherwise the take's first compile would restart it mid-take. Test Recorder takes need Copilot
 signed in to an account with a TestBench license.
 
 ## Rules for the content
