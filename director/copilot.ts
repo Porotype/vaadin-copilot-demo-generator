@@ -80,12 +80,12 @@ export class Copilot {
     return this.page.locator('.copilot-drop-zone.hover');
   }
 
-  /** The toolbar's "⋮" button, which opens the dev tools menu (App Info, Features, Impersonate, Feedback, ...). */
+  /** The toolbar's "⋮" button, which opens the dev tools menu (App Info, Feature Flags, Impersonate, Feedback, ...). */
   get devtoolsButton() {
     return this.page.locator('#devtools-button');
   }
 
-  /** An entry of the dev tools menu by its visible text, e.g. 'Features'. */
+  /** An entry of the dev tools menu by its visible text, e.g. 'Feature Flags'. */
   devtoolsItem(text: string) {
     return this.page.locator('#devtools-popover vaadin-button', { hasText: text }).first();
   }

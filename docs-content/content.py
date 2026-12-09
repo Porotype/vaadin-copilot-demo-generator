@@ -101,8 +101,8 @@ PAGES = [
                                 "versions, and whether you have set up hot swap and the IDE plugin.",
                     "app-log": "**App Log** shows the communication between your application and its backend "
                                "services, its errors, and Copilot's notifications.",
-                    "features": "**Features** turns feature flags on and off: features of Vaadin and Copilot "
-                                "that are still experimental, to try before their release.",
+                    "features": "**Feature Flags** turns feature flags on and off: features of Vaadin and "
+                                "Copilot that are still experimental, to try before their release.",
                     "feedback": "**Feedback** sends general feedback, a bug report, a question, or an idea to "
                                 "Vaadin.",
                     "settings": "**Settings** changes how Copilot looks and behaves, such as its size, theme, "
@@ -152,8 +152,8 @@ PAGES = [
                     "keys": "The arrow keys move the selection without the menu. `↓` selects the first component "
                             "inside a layout, then the next one, here Cancel. `↑` goes back, and `←` selects the "
                             "parent.",
-                    "several": "To select several components, click the first and `Ctrl`-click the others "
-                               "(`⌘`-click on macOS). Each gets a badge, with the tools that work on all of them.",
+                    "several": "To select several components, click the first and `Shift`-click the others. Each "
+                               "gets a badge, with the tools that work on all of them.",
                 },
             },
         ],
@@ -263,8 +263,7 @@ PAGES = [
                 "docs": "wrap-with-layout",  # vaadin/docs: articles/tools/copilot/features/_walkthrough-wrap-with-layout.adoc (asciidoc.py)
                 "title": "Put the first and last name side by side",
                 "steps": {
-                    "select": "Select the components to wrap: click the first, then `Ctrl`-click the others "
-                              "(`⌘`-click on macOS).",
+                    "select": "Select the components to wrap: click the first, then `Shift`-click the others.",
                     "wrap": "Open the menu, point at **Wrap with**, and choose a layout, here **Horizontal "
                             "Layout**. The [[new layout]] takes their place in the form, with both fields in it.",
                 },
@@ -442,6 +441,74 @@ PAGES = [
         ],
     },
     {
+        "id": "documentation",
+        "nav": "Component documentation",
+        "title": "Look up component documentation",
+        "lead": "The Documentation panel shows the documentation of the selected component, without leaving your app.",
+        "walkthroughs": [
+            {
+                "scene": "111-docs-documentation",
+                "docs": "documentation",  # vaadin/docs: articles/tools/copilot/features/_walkthrough-documentation.adoc (asciidoc.py)
+                "title": "Read about the selected component",
+                "steps": {
+                    "open": "Select a component and click **Documentation** in the toolbar. The [[Documentation "
+                            "panel]] opens on the component's page, with its sections.",
+                    "section": "Click a section to expand it. **Show Example** opens the component's examples "
+                               "in the browser.",
+                },
+            },
+        ],
+    },
+    {
+        "id": "theme",
+        "nav": "Theme Editor",
+        "title": "Style your application",
+        "lead": "The Theme Editor changes your app's theme, globally or for one kind of component, and writes the "
+                "changes to your stylesheets.",
+        "walkthroughs": [
+            {
+                "scene": "112-docs-theme",
+                "docs": "theme-editor",  # vaadin/docs: articles/tools/copilot/features/_walkthrough-theme-editor.adoc (asciidoc.py)
+                "title": "Change the accent color, then the buttons",
+                "steps": {
+                    "open": "Click **Theme Editor** in the toolbar and open the **Global** tab. The [[Theme "
+                            "Editor]] shows your theme's settings: color scheme, accent and background colors, "
+                            "contrast, and more.",
+                    "accent": "Pick a color for **Accent – Light** (or **Accent – Dark**, for the dark color "
+                              "scheme). The whole app takes it at once, like the [[Save]] button.",
+                    "component": "To style one kind of component, select one and open the **Selection** tab. With "
+                                 "**All Buttons**, setting **Border radius** to 0 squares the corners of "
+                                 "[[every button]]. Copilot writes the changes to `theme-editor.css` and imports "
+                                 "it in `styles.css`.",
+                },
+            },
+        ],
+    },
+    {
+        "id": "testing",
+        "nav": "UI Test Recorder",
+        "title": "Test your views",
+        "lead": "The UI Test Recorder, in Test mode, records what you do in your app and turns it into an end-to-end "
+                "test.",
+        "walkthroughs": [
+            {
+                "scene": "114-docs-test-recorder",
+                "docs": "test-recorder",  # vaadin/docs: articles/tools/copilot/features/_walkthrough-test-recorder.adoc (asciidoc.py)
+                "title": "Record a test and generate it",
+                "steps": {
+                    "open": "Switch to **Test** mode and click **UI Test Recorder** in the toolbar. In the "
+                            "[[UI Test Recorder]], pick the testing framework: **TestBench** for end-to-end tests "
+                            "in a browser, or **Browserless** for server-side tests.",
+                    "record": "Click **Start Recording** and use your app as usual. Each click and each value you "
+                              "enter becomes a [[step]], and a notification adds a check of its text.",
+                    "generate": "Click **Stop Recording**, check the class name, enter a method name, and click "
+                                "**Save**. Copilot writes the [[test]] under `src/test/java` and adds the test "
+                                "dependencies to `pom.xml`.",
+                },
+            },
+        ],
+    },
+    {
         "id": "a11y",
         "nav": "Accessibility checker",
         "title": "Check accessibility",
@@ -461,10 +528,78 @@ PAGES = [
                 },
             },
         ],
-    }
+    },
+    {
+        "id": "annotations",
+        "nav": "Annotations",
+        "title": "Annotate views for review",
+        "lead": "Annotations, an experimental feature in Test mode, lets you comment on components in your views.",
+        "walkthroughs": [
+            {
+                "scene": "115-docs-annotations",
+                "docs": "annotations",  # vaadin/docs: articles/tools/copilot/features/_walkthrough-annotations.adoc (asciidoc.py)
+                "title": "Comment on a component",
+                "steps": {
+                    "open": "Switch to **Test** mode and click **Annotations** in the toolbar. The [[Annotations "
+                            "panel]] lists the comments on the view.",
+                    "add": "Click **Add Comment**, click the components the comment is about, and write the "
+                           "[[comment]].",
+                    "listed": "Click **Add**. The [[comment]] is listed as pending. Point at it to mark it as "
+                              "resolved, ask Copilot AI to fix it, edit it, or delete it.",
+                },
+            },
+        ],
+    },
+    {
+        "id": "all-components",
+        "nav": "All Components",
+        "title": "See all your components",
+        "lead": "All Components, an experimental feature, generates a gallery of every component your application "
+                "can use.",
+        "walkthroughs": [
+            {
+                "scene": "116-docs-all-components",
+                "docs": "all-components",  # vaadin/docs: articles/tools/copilot/features/_walkthrough-all-components.adoc (asciidoc.py)
+                "title": "Create the gallery and fill it",
+                "steps": {
+                    "create": "Open the **⋮** menu and click **Create Component Gallery**. Copilot writes the "
+                              "gallery view into your project. Without hotswap, the item then reads "
+                              "[[Restart to Open Component Gallery]]: restart your application first.",
+                    "gallery": "Click **Open Component Gallery**. The new view lists the [[groups]] of "
+                               "components it found: your project's own, Vaadin's, and HTML elements.",
+                    "generate": "Click **Generate selected components**. Copilot writes an example of each "
+                                "component into the view, with tabs per group and a list to jump to one.",
+                },
+            },
+        ],
+    },
+    {
+        "id": "optimistic",
+        "nav": "Optimistic Editing",
+        "title": "Edit now, save after",
+        "lead": "Optimistic Editing, an experimental feature, shows your changes at once and saves them to your code "
+                "together, after a few seconds.",
+        "walkthroughs": [
+            {
+                "scene": "117-docs-optimistic",
+                "docs": "optimistic-editing",  # vaadin/docs: articles/tools/copilot/features/_walkthrough-optimistic-editing.adoc (asciidoc.py)
+                "title": "Change two properties, saved together",
+                "steps": {
+                    "edit": "Change a component in **Edit** mode, here the helper text and the placeholder of "
+                            "the Phone field in **Properties**. The [[field]] shows both at once, before "
+                            "Copilot writes any code.",
+                    "pending": "Close the panel. Above the toolbar, the [[status]] counts the pending changes "
+                               "and the seconds until Copilot saves them.",
+                    "saved": "When the countdown runs out, Copilot writes all the changes to your code, and a "
+                             "[[notification]] lists them.",
+                },
+            },
+        ],
+    },
 ]
 
 # Basic to advanced, as in the docs' Features menu.
-_ORDER = ["toolbar", "menu", "select", "go-to-source", "inspect", "edit-text", "properties", "layout", "ui-library",
-          "drag-drop", "copy-paste", "wrap", "ai", "listeners", "routes", "impersonate", "component", "a11y"]
+_ORDER = ["toolbar", "menu", "select", "go-to-source", "inspect", "edit-text", "properties", "optimistic", "layout",
+          "ui-library", "all-components", "drag-drop", "copy-paste", "wrap", "ai", "listeners", "routes", "impersonate",
+          "component", "documentation", "theme", "a11y", "testing", "annotations"]
 PAGES.sort(key=lambda p: _ORDER.index(p["id"]))

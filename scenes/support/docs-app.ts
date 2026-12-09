@@ -40,6 +40,16 @@ export async function restart() {
   await run(DEV, ['restart'], { cwd: APP_DIR });
 }
 
+/**
+ * Turns Copilot's experimental features off again (see docsScene's `experimental`): removes the flag from the
+ * app, also the copy in the build output, which the Dev Loop doesn't remove, and restarts the app, whose JVM
+ * still has the flag on.
+ */
+export async function dropExperimentalFlag() {
+  for (const dir of ['src/main/resources', 'target/classes']) await rm(path.join(APP_DIR, dir, 'vaadin-featureflags.properties'), { force: true });
+  await restart();
+}
+
 async function snapshot(dir = APP_DIR, files = new Map<string, string>()) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
     if (SKIP.has(e.name)) continue;
