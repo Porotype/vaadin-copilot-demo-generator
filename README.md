@@ -115,6 +115,8 @@ Copilot links to the pages with a tag, so visits from Copilot can be told apart:
 is one of `toolbar`, `menu` (with `#app-info`, `#app-log`, `#feature-flags`, `#feedback` or `#settings` for a menu
 item), `select`, `go-to-source`, `inspect-mode`, `edit-text`, `properties`, `spacing-and-alignment`, `ui-library`,
 `drag-and-drop`, `copy-and-paste`, `wrap-with-layout`, `prompt-ai`, `listeners`, `views-and-routes`,
-`impersonate-users`, `component-classes`, `accessibility-checker`. Never move or rename those pages or anchors.
-The pages added for 25.4 (`documentation`, `theme-editor`, `backend-and-data`, `internationalization`, `testing`,
-`annotations`, `all-components`, `optimistic-editing`) aren't linked from Copilot yet; the same rule applies once they are.
+`impersonate-users`, `component-classes`, `accessibility-checker`. Those flat URLs are from before the pages were
+grouped into folders (`features/<group>/<page>`); vaadin/docs redirects each of them (`dspublisher/config/default.json`),
+so keep a redirect whenever a page moves or is renamed, and keep the anchors. The pages added for 25.4
+(`documentation`, `theme-editor`, `backend-and-data`, `internationalization`, `testing`, `annotations`,
+`all-components`, `optimistic-editing`) aren't linked from Copilot yet.

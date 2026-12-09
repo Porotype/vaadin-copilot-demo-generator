@@ -63,7 +63,9 @@ scene light then dark, skips a failed scene and goes on, and prints what failed.
   each with its clip), or for `sections: True` one partial per step, `_<slug>-<step>.adoc` (the menu page has a
   section per menu item). Media go to
   `src/main/resources/META-INF/resources/vaadin/videos/copilot/<slug>/NN-<step>[-dark].{mp4,jpg}`. The pages that
-  include the partials (`features/*.adoc`, `features/index.adoc`) are **written by hand in the docs repo**; a
+  include the partials are **written by hand in the docs repo**, grouped in folders under `features/` (`basics`,
+  `edit`, `components-and-styling`, `application`, `test-and-review`, each with an `index.adoc`); they include the
+  partials, which stay in `features/`, as `include::../_walkthrough-<slug>.adoc[]`; a
   re-record only changes what asciidoc.py writes. A new walkthrough needs a page (or a section) written there, with
   front matter (`title`, `page-title`, `description`, `meta-description`, `order`).
 - **Player** (vaadin/docs `dspublisher/theme/walkthrough.ts`, CSS in `dspublisher/theme/global.css`): one step at a
@@ -95,10 +97,10 @@ a view and the guard removes it.
 | Inspect Mode | 105-docs-inspect | inspect | mode, select, properties |
 | Edit Text | 91-docs-edit-text | edit-text | edit-mode, context, double-click |
 | Properties | 97-docs-properties | properties | open, edit |
-| Edit Now, Save After (experimental) | 117-docs-optimistic | optimistic-editing | edit, pending, saved |
+| Optimistic Editing (experimental) | 117-docs-optimistic | optimistic-editing | edit, pending, saved |
 | Spacing & Alignment | 98-docs-layout | spacing-and-alignment | select, padding, align |
 | UI Library | 95-docs-ui-library | ui-library | open, search, drag |
-| See All Your Components (experimental) | 116-docs-all-components | all-components | create, gallery, generate |
+| All Components Gallery (experimental) | 116-docs-all-components | all-components | create, gallery, generate |
 | Drag & Drop | 92-docs-drag-drop | drag-and-drop | select, drag, outline-open, outline-drag |
 | Copy & Paste | 99-docs-copy-paste | copy-and-paste | duplicate, delete, copy, paste |
 | Wrap with Layout | 100-docs-wrap | wrap-with-layout | select, wrap |
