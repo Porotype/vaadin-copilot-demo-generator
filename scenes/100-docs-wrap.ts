@@ -23,7 +23,10 @@ export default docsScene({
     await demo.zoom({ x: 600, y: 285 }, 1.45, { duration: 700 });
     await demo.click(first, { anchor: { x: 0.6, y: 0.75 }, duration: 900 });
     await demo.hold(300);
-    await demo.click(last, { anchor: { x: 0.6, y: 0.75 }, modifiers: ['ControlOrMeta'], duration: 700 });
+    // A Shift-click also selects the page's text up to the click: no text selection while it happens.
+    const noTextSelection = await page.addStyleTag({ content: '* { user-select: none !important; }' });
+    await demo.click(last, { anchor: { x: 0.6, y: 0.75 }, modifiers: ['Shift'], duration: 700 });
+    await noTextSelection.evaluate(style => (style as Element).remove());
     await demo.waitFor(async () => (await page.locator('copilot-component-info-badge:visible').count()) >= 2, { timeout: 5000, minMs: 400 });
     await demo.moveTo({ x: 700, y: 420 }, { duration: 600 });
     await demo.hold(END_HOLD + 300);

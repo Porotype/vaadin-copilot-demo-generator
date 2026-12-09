@@ -1,5 +1,5 @@
 // Docs walkthrough: select components. Click one, then its parent from the context menu's Select submenu, a
-// sibling with the arrow keys, and several at once with Ctrl-click. Copilot as it is, in the docs app's form.
+// sibling with the arrow keys, and several at once with Shift-click. Copilot as it is, in the docs app's form.
 // Step texts are in docs-content/content.py.
 import { END_HOLD, docsScene } from './support/docs.ts';
 
@@ -54,7 +54,10 @@ export default docsScene({
     demo.clearOutline();
     await demo.click(save, { anchor: { x: 0.6, y: 0.6 }, duration: 800 });
     await demo.waitFor(() => selected('Button'), { timeout: 5000, minMs: 300 });
-    await demo.click(cancel, { anchor: { x: 0.6, y: 0.6 }, modifiers: ['ControlOrMeta'], duration: 700 });
+    // A Shift-click also selects the page's text up to the click: no text selection while it happens.
+    const noTextSelection = await page.addStyleTag({ content: '* { user-select: none !important; }' });
+    await demo.click(cancel, { anchor: { x: 0.6, y: 0.6 }, modifiers: ['Shift'], duration: 700 });
+    await noTextSelection.evaluate(style => (style as Element).remove());
     await demo.hold(600);
     await demo.moveTo({ x: 560, y: 380 }, { duration: 600 });
     await demo.hold(END_HOLD + 300);

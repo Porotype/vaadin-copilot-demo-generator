@@ -55,6 +55,13 @@ export interface DocsScene {
   ai?: boolean;
   /** More of Copilot's machine-wide state for the take, e.g. { recentSwitchedUsernames: [] }. */
   machineState?: Record<string, unknown>;
+  /**
+   * Copilot experimental features the walkthrough shows, by id (copilot-experimental-features.ts in Copilot), e.g.
+   * ['annotations']. Off camera, the take turns on the app's copilotExperimentalFeatures flag (in Feature Flags,
+   * as a reader would) and only these features; afterwards it removes the flag and restarts the app, so that the
+   * next take doesn't have them.
+   */
+  experimental?: string[];
   setup?(ctx: SceneContext & { copilot: Copilot }): Promise<void>;
   run(demo: Demo, ctx: SceneContext & { copilot: Copilot }): Promise<void>;
 }
@@ -69,6 +76,8 @@ export function docsScene(s: DocsScene): Scene {
     colorScheme: THEME,
     async prepare({ outDir, defer }) {
       await app.assertRunning(s.baseUrl);
+      // Registered first, so it runs last: after the sources (and the flag file) are restored.
+      if (s.experimental) defer(() => app.dropExperimentalFlag());
       if (editsSources) {
         defer(await app.guardSources());
         const hotReload = app.applyOnChange();
@@ -78,7 +87,14 @@ export function docsScene(s: DocsScene): Scene {
       defer(await useDemoMachineConfig({
         dismissNotifications: ['java-modification-no-hotswap'],
         clearPaletteFilter: true,
-        set: { ...(s.ai ? { aiUsageAllowed: 'yes' } : {}), ...s.machineState },
+        set: {
+          // No "Welcome to Vaadin <version>" card in the ⋮ menu, and none of the machine's experimental features
+          // unless the scene asks for them (machineState: { experimentalFeatures: {...} }).
+          mostRecentReleaseNoteDismissed: true,
+          experimentalFeatures: Object.fromEntries(EXPERIMENTAL.map(id => [id, !!s.experimental?.includes(id)])),
+          ...(s.ai ? { aiUsageAllowed: 'yes' } : {}),
+          ...s.machineState,
+        },
       }, outDir));
     },
     async setup(ctx) {
@@ -98,6 +114,7 @@ export function docsScene(s: DocsScene): Scene {
       await copilot.setMode('edit');
       await copilot.setMode(s.mode ?? 'play');
       await hideAccount(page);
+      if (s.experimental) await enableExperimental(page, copilot, s.mode ?? 'play');
       await s.setup?.({ ...ctx, copilot });
       await page.mouse.move(700, 500);
       await page.waitForTimeout(800);
@@ -108,9 +125,36 @@ export function docsScene(s: DocsScene): Scene {
   });
 }
 
+/** Copilot's experimental features (copilot-experimental-features.ts), all off unless a scene asks for one. */
+const EXPERIMENTAL = ['theme-from-image', 'ai-docs-assistant', 'i18n', 'annotations', 'ui-test-generator', 'all-components', 'optimistic-editing'];
+
 /**
- * Blurs the signed-in vaadin.com account (name and picture) at the top of Copilot's ⋮ menu. The style
- * goes in before the menu ever opens, so no frame shows it. A page reload drops it: apply it again.
+ * Turns on Copilot's experimental features for the app: Feature Flags › Copilot › "Copilot experimental features"
+ * (Copilot writes it to the app's vaadin-featureflags.properties). Then reloads, for the features that need it.
+ */
+async function enableExperimental(page: import('playwright').Page, copilot: Copilot, mode: 'play' | 'inspect' | 'edit' | 'test') {
+  await copilot.devtoolsButton.click({ force: true });
+  await copilot.devtoolsItem('Feature Flags').click();
+  const panel = copilot.panel('copilot-features-panel');
+  await panel.locator('vaadin-tab', { hasText: 'Copilot' }).first().click();
+  const toggle = panel.locator('[role=switch][aria-labelledby="copilotExperimentalFeatures-label"]');
+  if ((await toggle.getAttribute('aria-checked')) !== 'true') await toggle.click({ force: true });
+  await page.waitForFunction(() => (window as any).Vaadin.copilot._uiState.userInfo?.copilotExperimentalFeatureFlag === true, null, { timeout: 10_000 })
+    .catch(() => page.waitForTimeout(2000));
+  await page.locator('vaadin-dialog[data-panel-tag="copilot-features-panel"] [aria-label="Close"]').first().click({ force: true });
+  await page.reload();
+  await copilot.ready();
+  await page.waitForTimeout(1500);
+  for (const close of await page.locator('copilot-notifications-container vaadin-button').all()) await close.click({ force: true }).catch(() => {});
+  await copilot.setMode('edit');
+  await copilot.setMode(mode);
+  await hideAccount(page);
+}
+
+/**
+ * Blurs the signed-in vaadin.com account: its name and picture at the top of Copilot's ⋮ menu, and its email
+ * address, which the Feedback panel prefills. The style goes in before the menu ever opens, so no frame shows
+ * them. A page reload drops it: apply it again.
  */
 export async function hideAccount(page: import('playwright').Page) {
   await page.evaluate(() => {
@@ -120,7 +164,7 @@ export async function hideAccount(page: import('playwright').Page) {
     }
     for (const root of roots) {
       const style = document.createElement('style');
-      style.textContent = '#user-button { filter: blur(9px); }';
+      style.textContent = '#user-button, vaadin-email-field#email > input { filter: blur(9px); }';
       (root instanceof Document ? root.head : root).append(style);
     }
   });

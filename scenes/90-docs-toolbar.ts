@@ -33,7 +33,7 @@ export default docsScene({
     await demo.zoom({ x: 1080, y: 590 }, 1.9, { duration: 600 });
     await demo.click(copilot.devtoolsButton);
     const menu = page.locator('#devtools-popover').first();
-    await demo.waitFor(copilot.devtoolsItem('Features'), { minMs: 500 });
+    await demo.waitFor(copilot.devtoolsItem('Feature Flags'), { minMs: 500 });
     // No outline: the menu is a popover, drawn over the director's overlay. It stays open to the step's end.
     await demo.moveTo(copilot.devtoolsItem('App Info'), { anchor: { x: 0.3, y: 0.5 }, duration: 700 });
     await demo.hold(END_HOLD + 600);

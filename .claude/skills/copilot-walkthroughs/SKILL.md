@@ -105,7 +105,22 @@ a view and the guard removes it.
 | Views & Routes | 106-docs-routes | views-and-routes | open, add, type, create, go |
 | Impersonate Users | 110-docs-impersonate | impersonate-users | open, in, switch |
 | Component Classes | 109-docs-extract, 101-docs-component | extract-component, component-classes | extract, result / select, enter, change, up |
+| Look Up Component Documentation | 111-docs-documentation | documentation | open, section |
+| Style Your Application | 112-docs-theme | theme-editor | open, accent, component |
 | Accessibility Checker | 108-docs-a11y | accessibility-checker | open, check, issue |
+| Test Your Views | 114-docs-test-recorder | test-recorder | open, record, generate |
+| Annotate Views for Review | 115-docs-annotations | annotations | open, add, listed |
+
+Pages without a walkthrough, text only: Connect Backend & Data (Backend & Data needs the H2 console, which Spring
+Boot 4 moved out of the classpath, see `findings.md`), Translate Your UI (Internationalization), and the experimental
+sections at the end of pages.
+
+Since 25.4: several components are selected with `Shift`-click (it was `Ctrl`/`⌘`-click; scenes add a
+`user-select: none` style during the click so no page text gets selected), and the ⋮ menu item is *Feature Flags*.
+Experimental features: `docsScene({ experimental: ['annotations'] })` turns on the `copilotExperimentalFeatures` flag
+off camera (Feature Flags › Copilot, then a reload) and the listed features in Copilot's machine config; all others
+are pinned off, whatever the machine has. The flag file is removed after the take. Test Recorder takes need Copilot
+signed in to an account with a TestBench license.
 
 ## Rules for the content
 

@@ -72,10 +72,28 @@ plugin here; the Dev Loop reloads it anyway, and `/contacts` opens). The Add Vie
 the same values, so a second Create is one click away. "Add to menu" was on, but the side nav shows the view
 only after a restart.
 
-### The Theme Editor is left out of the docs walkthroughs (decided)
+### The Theme Editor is left out of the docs walkthroughs (fixed in 25.4)
 
-See "The theme editor finds no theme in a start.vaadin.com app" below: a walkthrough would show a fix the
-reader's fresh project doesn't have. Revisit when Copilot finds the `AppShellConfigurator` class.
+Was left out because of "The theme editor finds no theme in a start.vaadin.com app" below. In 25.4 the
+start.vaadin.com project has no `AppShell` class: the app shell annotations are on the `@SpringBootApplication`
+class, so the Theme Editor finds the Aura theme, and `112-docs-theme` records it.
+
+### Backend & Data says H2 is missing in a Spring Boot 4 app with H2 (verified; Copilot)
+
+25.4.0-rc2 (Copilot), Spring Boot 4.2.0, docs app, 2026-12-09. The Database tab says "Currently only available
+when using H2", though the app uses H2. Copilot looks for `H2ConsoleProperties` with the console turned on; Spring
+Boot 4 moved the H2 console to its own module (`spring-boot-h2console`), which a start.vaadin.com project doesn't
+have. So the panel has no walkthrough; the docs page is text only.
+
+### Copilot notifications are gone before a reader sees them in a take (observed; workaround)
+
+"Test has been created successfully" closes after 5 s, which a take's slower frames make a moment of video.
+Hovering pauses it: `114-docs-test-recorder` moves the real mouse onto it at once.
+
+### A "Welcome to Vaadin <version>" card in the ⋮ menu (observed; workaround)
+
+On a new version the menu starts with its release notes. The setup sets `mostRecentReleaseNoteDismissed` in
+Copilot's machine config.
 
 ### Undo needs the IDE plugin (observed; Copilot)
 

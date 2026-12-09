@@ -1,4 +1,4 @@
-// Docs clips: the ⋮ menu, one per item: App Info, App Log, Features, Feedback, Settings, each from the menu
+// Docs clips: the ⋮ menu, one per item: App Info, App Log, Feature Flags, Feedback, Settings, each from the menu
 // closed to the panel it opens (the menu itself is in 90-docs-toolbar). Copilot as it is, in the docs app (no
 // Spring Security without the secure profile, so no Impersonate item); the signed-in account at the top is blurred. Step texts are in docs-content/content.py.
 import { END_HOLD, docsScene, zoomToFit } from './support/docs.ts';
@@ -6,7 +6,7 @@ import { END_HOLD, docsScene, zoomToFit } from './support/docs.ts';
 const ITEMS = [
   { step: 'app-info', item: 'App Info', panel: 'copilot-info-panel' },
   { step: 'app-log', item: 'App Log', panel: 'copilot-log-panel' },
-  { step: 'features', item: 'Features', panel: 'copilot-features-panel' },
+  { step: 'features', item: 'Feature Flags', panel: 'copilot-features-panel' },
   { step: 'feedback', item: 'Feedback', panel: 'copilot-feedback-panel' },
   { step: 'settings', item: 'Settings', panel: 'copilot-settings-panel' },
 ];

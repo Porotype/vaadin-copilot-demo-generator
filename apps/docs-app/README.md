@@ -1,7 +1,8 @@
 # docs-app
 
 The app the Copilot docs walkthroughs are recorded in (`scenes/*-docs-*.ts`, `scenes/support/docs.ts`): a fresh
-project from start.vaadin.com, plus one small form view, `contacts/ui/ContactView.java`, for the walkthroughs that need
+project from start.vaadin.com (prerelease 25.4.0-rc3: the app shell annotations are on `Application`, with no
+`AppShell` class), plus one small form view, `contacts/ui/ContactView.java`, for the walkthroughs that need
 a form. It adds its components with `add(…)`, as the generated views do: Copilot's rename of a variable (which comes
 with an in-place caption edit) misses constructor arguments and breaks the build (`findings.md`).
 

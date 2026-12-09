@@ -116,3 +116,5 @@ is one of `toolbar`, `menu` (with `#app-info`, `#app-log`, `#feature-flags`, `#f
 item), `select`, `go-to-source`, `inspect-mode`, `edit-text`, `properties`, `spacing-and-alignment`, `ui-library`,
 `drag-and-drop`, `copy-and-paste`, `wrap-with-layout`, `prompt-ai`, `listeners`, `views-and-routes`,
 `impersonate-users`, `component-classes`, `accessibility-checker`. Never move or rename those pages or anchors.
+The pages added for 25.4 (`documentation`, `theme-editor`, `backend-and-data`, `internationalization`, `testing`,
+`annotations`) aren't linked from Copilot yet; the same rule applies once they are.
