@@ -110,6 +110,11 @@ at column 0, plus two blank lines elsewhere in the method (`out/117-docs-optimis
 leaves formatting to the project's formatter (docs: Code Formatting); the listener of `107-docs-listener` is
 indented oddly too.
 
+### Optimistic Editing's source changes are hard to read in the dark theme (observed; Copilot)
+
+25.4.0-rc5 (Copilot 25.4.0-rc4). The diff popover colors added lines `bg-teal-3 text-teal-11`: in the dark theme
+that's dark green text on dark teal (`118-docs-optimistic-review-dark`, step source).
+
 ### A "Welcome to Vaadin <version>" card in the ⋮ menu (observed; workaround)
 
 On a new version the menu starts with its release notes. The setup sets `mostRecentReleaseNoteDismissed` in

@@ -1,7 +1,7 @@
 // Docs walkthrough: Optimistic Editing, an experimental feature. With it, a change in Edit mode shows in the view at
 // once, and Copilot writes the pending changes to the code together, after a few seconds. Give the Phone field a
-// helper text and a placeholder in Properties: the status above the toolbar counts the pending changes and the
-// seconds to the auto-save. The setup turns on Copilot's experimental features and Optimistic Editing off camera
+// helper text and a placeholder in Properties: the status bar above the toolbar counts down to the auto-save, next to
+// its buttons (118 shows them). The setup turns on Copilot's experimental features and Optimistic Editing off camera
 // (experimental); the change to ContactView.java is saved next to the take (source.diff), and the guard puts the
 // file back. Step texts are in docs-content/content.py.
 import { writeFile } from 'node:fs/promises';
@@ -20,7 +20,7 @@ export default docsScene({
   experimental: ['optimistic-editing'],
   // Settings › Auto-save delay: 10 s instead of 5, so that the countdown reads in the clip (a take runs slower than
   // the clock).
-  machineState: { optimisticAutoSaveDuration: 10 },
+  machineState: { optimisticAutoSaveDuration: 10, optimisticSaveMode: 'auto', optimisticStatusButtons: 'show' },
 
   async run(demo, { page, copilot, outDir }) {
     const original = await app.read('contacts/ui/ContactView.java');
@@ -55,9 +55,10 @@ export default docsScene({
     demo.clearOutline();
     // The countdown starts once the panel is closed.
     await demo.click(page.locator('vaadin-popover:has(copilot-component-properties) [aria-label="Close"]').first(), { duration: 600 });
-    await demo.waitFor(status.getByText(/Pending 2 changes/), { timeout: 10_000 });
+    await demo.waitFor(status.getByText(/Auto saving in \d+ second/), { timeout: 10_000 });
     await zoomToFit(demo, status, 2.4, 800);
-    await demo.moveTo({ x: 900, y: 700 }, { duration: 400 });
+    // Off the status bar: pointing at its buttons pauses the countdown.
+    await demo.moveTo({ x: 700, y: 560 }, { duration: 400 });
     demo.outline(status, { padding: 4 });
     await demo.hold(END_HOLD + 600);
 

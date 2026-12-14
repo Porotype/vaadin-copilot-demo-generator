@@ -588,10 +588,39 @@ PAGES = [
                     "edit": "Change a component in **Edit** mode, here the helper text and the placeholder of "
                             "the Phone field in **Properties**. The [[field]] shows both at once, before "
                             "Copilot writes any code.",
-                    "pending": "Close the panel. Above the toolbar, the [[status]] counts the pending changes "
-                               "and the seconds until Copilot saves them.",
+                    "pending": "Close the panel. Above the toolbar, the [[status bar]] counts down the seconds "
+                               "until Copilot saves your changes.",
                     "saved": "When the countdown runs out, Copilot writes all the changes to your code, and a "
                              "[[notification]] lists them.",
+                },
+            },
+            {
+                "scene": "118-docs-optimistic-review",
+                "docs": "optimistic-editing-review",  # vaadin/docs: articles/tools/copilot/features/_walkthrough-optimistic-editing-review.adoc (asciidoc.py)
+                "title": "Review pending changes, or discard them",
+                "steps": {
+                    "edit": "After a change, the [[status bar]] has a button for each action: discard, the "
+                            "pending changes with their number, the source changes, and the settings.",
+                    "changes": "Click the pending changes button to [[list them]]. While a list is open or you "
+                               "point at a button, the auto-save waits: the status bar says it's paused.",
+                    "source": "Click the source changes button to see the [[code]] Copilot is going to write, "
+                              "file by file.",
+                    "discard": "Click the discard button and confirm. The [[component]] is back as it was, and "
+                               "Copilot writes nothing.",
+                },
+            },
+            {
+                "scene": "119-docs-optimistic-manual",
+                "docs": "optimistic-editing-manual",  # vaadin/docs: articles/tools/copilot/features/_walkthrough-optimistic-editing-manual.adoc (asciidoc.py)
+                "title": "Save when you choose",
+                "steps": {
+                    "edit": "To change how changes are saved, click the [[settings button]] in the status bar.",
+                    "settings": "The settings open in the **Optimistic Update** tab. Set [[Save mode]] to "
+                                "**Manual**.",
+                    "manual": "The countdown gives way to a [[Submit]] button, and your changes stay pending until "
+                              "you click it.",
+                    "submit": "Click **Submit**. Copilot writes the changes to your code, and a [[notification]] "
+                              "lists them.",
                 },
             },
         ],

@@ -98,6 +98,8 @@ a view and the guard removes it.
 | Edit Text | 91-docs-edit-text | edit-text | edit-mode, context, double-click |
 | Properties | 97-docs-properties | properties | open, edit |
 | Optimistic Editing (experimental) | 117-docs-optimistic | optimistic-editing | edit, pending, saved |
+| Optimistic Editing: status bar | 118-docs-optimistic-review | optimistic-editing-review | edit, changes, source, discard |
+| Optimistic Editing: manual save | 119-docs-optimistic-manual | optimistic-editing-manual | edit, settings, manual, submit |
 | Spacing & Alignment | 98-docs-layout | spacing-and-alignment | select, padding, align |
 | UI Library | 95-docs-ui-library | ui-library | open, search, drag |
 | All Components Gallery (experimental) | 116-docs-all-components | all-components | create, gallery, generate |
